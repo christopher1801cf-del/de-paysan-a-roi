@@ -1,0 +1,16 @@
+// Évaluations du coach : une série par passage (départ, semaines 4, 8 et 12)
+const SUJETS = [
+ {ecriture:"Raconte un moment où tu t'es trompé, en 120 mots environ.",humour:"Écris trois chutes : « On voit qu'on vieillit quand… »",raison:"Faut-il interdire le téléphone au collège ? Tranche, donne ton meilleur argument, puis le meilleur argument contre toi.",anglais:"En anglais, sans aide : présente ta journée d'hier en 5 à 8 phrases."},
+ {ecriture:"Décris un lieu que tu connais bien à quelqu'un qui ne le verra jamais, en 120 mots environ.",humour:"Écris trois chutes : « Le problème avec les vacances en famille… »",raison:"Faut-il rendre les transports publics gratuits ? Tranche, donne ton meilleur argument, puis le meilleur argument contre toi.",anglais:"En anglais, sans aide : raconte ton dernier voyage en 5 à 8 phrases."},
+ {ecriture:"Raconte une dispute vue par l'autre personne, en 120 mots environ.",humour:"Écris trois chutes : « J'ai compris que mon patron était humain quand… »",raison:"Faut-il rendre le vote obligatoire ? Tranche, donne ton meilleur argument, puis le meilleur argument contre toi.",anglais:"En anglais, sans aide : raconte un repas que tu n'oublieras pas en 5 à 8 phrases."},
+ {ecriture:"Raconte une décision qui a changé quelque chose dans ta vie, en 120 mots environ.",humour:"Écris trois chutes : « Mon voisin est quelqu'un de discret, sauf… »",raison:"Faut-il taxer davantage les billets d'avion ? Tranche, donne ton meilleur argument, puis le meilleur argument contre toi.",anglais:"En anglais, sans aide : raconte ta semaine dernière en 5 à 8 phrases."},
+ {ecriture:"Fais le portrait d'une personne à partir de trois détails seulement, en 120 mots environ.",humour:"Écris trois chutes : « J'ai essayé d'être organisé… »",raison:"Faut-il limiter la vitesse à 110 km/h sur autoroute ? Tranche, donne ton meilleur argument, puis le meilleur argument contre toi.",anglais:"En anglais, sans aide : raconte un problème que tu as résolu en 5 à 8 phrases."},
+ {ecriture:"Raconte ce qui a changé dans ta façon de regarder une chose ordinaire, en 120 mots environ.",humour:"Écris trois chutes : « Le jour où je suis devenu intelligent… »",raison:"Faut-il instaurer un revenu universel ? Tranche, donne ton meilleur argument, puis le meilleur argument contre toi.",anglais:"En anglais, sans aide : raconte tes six derniers mois en 5 à 8 phrases."}
+];
+const AXES = {ecriture:'Écriture',humour:'Humour',raison:'Argumentation',anglais:'Anglais écrit'};
+// Expériences sur soi : [titre, consigne A, consigne B, pourquoi]. 24 séances chacune, consigne tirée au sort par paires.
+const ESSAIS = [
+ ["Où mettre ton téléphone ?","Téléphone dans une autre pièce","Téléphone en silencieux, à portée de main","Les études se contredisent sur l'effet de sa simple présence. On regarde ce que ça donne chez toi."],
+ ["Marcher avant d'apprendre ?","Dix minutes de marche avant la séance","Pas de marche avant la séance","L'effet moyen du sport sur la pensée est petit et discuté. Le tien n'est pas connu."],
+ ["Répondre à voix haute ?","Dire chaque réponse à voix haute avant de la montrer","Répondre dans ta tête","Dire oblige à formuler vraiment. À vérifier sur tes propres révisions."]
+];

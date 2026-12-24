@@ -1,0 +1,5 @@
+a[href="#defi"],a[href="#actus"],a[href="#salle-maitre"],a[href="#plus"],[data-a=i-clair],[data-a=q-are],[data-a=q-are]~p.s,.mq,.avn,section.rac:not(.e4),.e4 form.env,.prg:has([data-chat]),.avenir-ia{display:none!important}
+#loc{position:absolute;left:0;right:0;bottom:100%;max-width:680px;margin:0 auto 10px;padding:0 12px}.lec #loc{display:none}#loc p{box-shadow:0 8px 30px #000a;position:relative;overflow:hidden;margin:0;padding:12px 16px 14px;border-radius:12px;background:#23252c;color:#fff;font-size:16px;line-height:1.5}#loc p i{position:absolute;left:0;bottom:0;height:4px;background:var(--c0,#ffc62b)}#loc.ok p{background:#16381f}#loc.al p{background:#4a2114}
+#loc button{display:inline-flex;min-height:38px;margin:6px 0 0;padding:6px 16px;width:auto}#sauv textarea{width:100%;margin:10px 0;font:16px/1.4 ui-monospace,Menlo,monospace}#sauv details{margin-top:14px}#lmsg:empty{display:none}
+@media(min-width:760px){#loc{position:fixed;bottom:16px;left:auto;right:16px;width:420px;margin:0;z-index:40}}
+#lmsg{margin-top:12px}
