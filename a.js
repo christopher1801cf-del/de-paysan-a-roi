@@ -73,9 +73,8 @@ const etapes=(M,b)=>{if(!M.length)return'';const k=Math.max(0,M.indexOf(b)),L=b?
 let Q=null;const V={
  lire(F){const x=X[R.id];if(!ouvert(x.c)&&x.s!=BOU&&!x.g)return ferme(x);S.la=x.t<2&&!S.f[x.id]?{id:x.id,t:Date.now()}:S.la;garde();
   if(x.t==1)return V.savoir(F,x);if(x.t==2)return V.plat(F,x);if(x.t==3)return lance('s',[{id:x.id,k:'s'}],1);if(S.f[x.id]&&!R.tout)return V.dossier(F,x);
-  const n=F.pari.apres,pr=mel([0,1,2]);
-  app.innerHTML=`<div class="lu"></div>${barre(x.g?`${esc(SG[x.g[0]].titre)}, épisode ${x.g[1]}`:x.d+' min de lecture')}<article class="fil n"><header class="ouv ${F.ouv?'im':'co'}">${F.ouv?`<img ${im(F.ouv[0])} alt="${esc(F.ouv[3]||'')}" style="object-position:${F.ouv[1]}% ${F.ouv[2]}%">`:''}<h1 class="h">${x.h.split(' ').map((m,i)=>`<span style="--n:${i}">${esc(m)}</span>`).join(' ')}</h1><p>${esc(F.besoin)}</p></header>${F.scenes.slice(0,n).map(par).join('')}<section class="pari" id="pari"><h2>Avant de savoir la suite</h2><p class="q">${esc(F.pari.q)}</p><div class="r">${pr.map(k=>`<button data-p="${k}"><span>${esc(F.pari.r[k])}</span></button>`).join('')}</div></section><div id="suite"></div></article>`;
-  document.fonts?.ready.then(()=>{const h=$('.ouv .h');h&&cale(h,F.ouv?58:88,.5)});suivre()},
+  app.innerHTML=`<div class="lu"></div>${barre(x.g?`${esc(SG[x.g[0]].titre)}, épisode ${x.g[1]}`:x.d+' min de lecture')}<article class="fil n"><header class="ouv ${F.ouv?'im':'co'}">${F.ouv?`<img ${im(F.ouv[0])} alt="${esc(F.ouv[3]||'')}" style="object-position:${F.ouv[1]}% ${F.ouv[2]}%">`:''}<h1 class="h">${x.h.split(' ').map((m,i)=>`<span style="--n:${i}">${esc(m)}</span>`).join(' ')}</h1><p>${esc(F.besoin)}</p></header>${F.scenes.map(par).join('')}<div class="fin"><button class="b" data-a="quiz" data-id="${x.id}">Voir si j’ai compris</button></div></article>`;
+  document.fonts?.ready.then(()=>{const h=$('.ouv .h');h&&cale(h,F.ouv?58:88,.5)});suivre(1)},
  dossier(F,x){app.innerHTML=`${barre('L’histoire en 20 secondes')}<div class="dos"><h1 class="h">${esc(x.h)}</h1><ul>${F.scenes.map(s=>`<li><h3>${esc(s.r)}</h3><b>${esc(cle(s.t))}</b></li>`).join('')}<li><h3>Ce que tu gardes</h3><b>${esc(F.morale)}</b></li></ul><button class="b" data-v="apres" data-id="${x.id}">Ce que j’en fais aujourd’hui</button><button class="b2" data-a="entier" data-id="${x.id}">Lire en entier</button><button class="b2" data-a="quiz" data-id="${x.id}">Refaire les questions</button></div>`},
  savoir(F,x){const p=F.pieces||F.faire;app.innerHTML=`${barre(x.d+' min de lecture')}<article class="sav"><h1 class="h">${esc(x.h)}</h1><p class="be">${esc(F.besoin)}</p>${F.img?fig({i:F.img[0],l:F.img[1]}):''}${F.svg?fig({v:F.svg}):''}${(F.scenes||[]).map(s=>`<p class="txt">${gras(s.t)}</p>${fig(s)}`).join('')}${pieces(F)}${faire(F,'Dans l’ordre')}${sinon(F)}${dis(F)}${demande(F)}${epoque(F)}${sources(F)}<div class="fin"><button class="b" data-a="quiz" data-id="${x.id}">${S.f[x.id]?'Refaire les questions':'Vérifier que j’ai compris'}</button></div></article>`;const h=$('.sav .h');document.fonts?.ready.then(()=>cale(h,64,.4));zoom()},
  plat(F,x){const n0=F.personnes||4;R.n??=n0;const q=v=>{const k=v*R.n/n0;return(k>=20?Math.round(k/5)*5:k>=5?Math.round(k*2)/2:Math.round(k*4)/4||.25).toLocaleString('fr',{maximumFractionDigits:2})};
@@ -112,7 +111,7 @@ const res=()=>{const el=$('#res'),m=nz(R.q).split(/\s+/).filter(Boolean),B=D.fil
 
 /* ---- QUESTIONS, RAPPELS, ÉPREUVE ---- */
 const situ=()=>{const L=D.filter(x=>x.t==3&&!S.s[x.id]&&(x.c<S.c||x.c==rang()&&sits(x.c).indexOf(x)>=16));return L.length?L[(jour()*7+Object.keys(S.s).length)%L.length]:null};
-const prends=(id,k)=>{const F=PAQ[id];if(k=='t'){const a=F.atoi;return{h:a.titre,q:a.situation,r:a.choix.map(c=>c[0]),s:a.choix.map(c=>c[1]),e:a.lien}}if(k=='s')return{q:F.situation,r:F.choix.map(c=>c[0]),s:F.choix.map(c=>c[1]),e:F.pourquoi,sa:F.savoirs,epoque:F.epoque};const P=[...(F.retour?[F.retour]:[]),...F.questions.slice().reverse()];return k=='r'?P[S.f[id][3]%P.length]:F.questions[k]};
+const prends=(id,k)=>{const F=PAQ[id];if(k=='t'){const a=F.atoi;return{h:a.titre,q:a.situation,r:a.choix.map(c=>c[0]),s:a.choix.map(c=>c[1]),e:a.lien}}if(k=='s')return{q:F.situation,r:F.choix.map(c=>c[0]),s:F.choix.map(c=>c[1]),e:F.pourquoi,sa:F.savoirs,epoque:F.epoque};const P=[...(F.retour?[F.retour]:[]),...F.questions.slice().reverse()];return k=='r'?P[S.f[id][3]%P.length]:k=='p'?F.compris:F.questions[k]};
 const lance=async(m,L,rem,o={})=>{app.innerHTML=barre('')+'<p class="sav">Ouverture…</p>';try{await Promise.all(L.map(x=>charge(x.id)))}catch{app.innerHTML=`${barre('')}<div class="sav"><h1 class="h">Pas de réseau</h1></div>`;return}L.forEach(x=>x.q=prends(x.id,x.k));Q={m,L,vus:0,bon:0,rate:[],o:mel([0,1,2]),re:null,...o};va('q',{},rem)};
 const repond=k=>{const o=Q.L[0];Q.re=k;const ok=k==0;if(ok)Q.bon++;else Q.rate.push(o);
  if(Q.m=='r'){const a=S.f[o.id];a[3]++;if(ok){a[1]=Math.min(5,a[1]+1);a[2]=jour()+PAS[Math.min(4,a[1])]}else{a[1]=Math.max(0,a[1]-1);a[2]=jour()+2}}
@@ -123,7 +122,7 @@ const suiteq=()=>{const o=Q.L.shift(),ko=Q.re!=0;Q.vus++;if(ko&&Q.m=='q'&&o.k!='
  const c=q.c,m=Math.ceil(q.vus*.75);S.e[c]={j:jour(),b:q.bon};if(q.bon>=m){S.c=Math.max(S.c,c+1);garde();return va('passe',{c:c+1},1)}garde();va('finep',{b:q.bon,t:q.vus,m,p:q.rate.map(x=>[X[x.id].h,x.q.e])},1)};
 const code=()=>'ROI2.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 const ACT={saga(d){va('saga',{k:d.k})},ferme(){if(NAV>0)history.back();else va('monde',{},1)},va(d){va('lire',{id:d.id})},entier(d){va('lire',{id:d.id,tout:1})},
- quiz(d){const F=PAQ[d.id],L=F.questions.map((_,k)=>({id:d.id,k}));if(F.atoi)L.splice(2,9,{id:d.id,k:'t'});lance('q',L,1)},
+ quiz(d){const F=PAQ[d.id],L=F.questions.map((_,k)=>({id:d.id,k}));if(F.atoi)L.splice(2,9,{id:d.id,k:'t'});if(F.compris)L.unshift({id:d.id,k:'p'});lance('q',L,1)},
  rappels(){lance('r',mel(dus().slice(0,8)).map(id=>({id,k:'r'})))},situation(d){lance('s',[{id:d.id,k:'s'}])},
  epreuve(){const c=rang(),L=sits(c).slice(0,Math.max(16,0)),n=mel(L.filter(x=>!S.s[x.id])),v=mel(L.filter(x=>S.s[x.id]));lance('e',[...n,...v].slice(0,8).map(x=>({id:x.id,k:'s'})),0,{c})},
  apresq(){suiteq()},
@@ -131,10 +130,8 @@ const ACT={saga(d){va('saga',{k:d.k})},ferme(){if(NAV>0)history.back();else va('
  async copie(){const t=$('#code');try{await navigator.clipboard.writeText(t.value);$('#dit').textContent='Code copié.'}catch{t.select();$('#dit').textContent='Le code est sélectionné : copie-le.'}},
  charge(){const t=$('#colle').value.trim();try{if(!t.startsWith('ROI2.'))throw 0;const d=propre(JSON.parse(decodeURIComponent(escape(atob(t.slice(5))))));S=d;garde();va('monde')}catch{$('#dit').textContent='Ce code n’est pas complet. Copie-le en entier, du « ROI2. » jusqu’à la fin.'}}};
 const refait=()=>{const y=scrollY;V.plat(PAQ[R.id],X[R.id]);scrollTo(0,y);T0=0};
-const parie=k=>{const F=PAQ[R.id],n=F.pari.apres,s=$('#pari');s.classList.add('fait');s.innerHTML=`<h2>Ton pari</h2><p class="moi"><b>${esc(F.pari.r[k])}${/[.?!]$/.test(F.pari.r[k])?'':'.'}</b> Lis la suite.</p>`;
- $('#suite').innerHTML=F.scenes.slice(n).map((x,i)=>(i?'':`<p class="verdict" style="margin-top:22px">${k?'Ce n’est pas ce qui se passe.':'Tu avais vu juste.'}</p>`)+par(x,i+n)).join('')+`<div class="fin"><button class="b" data-a="quiz" data-id="${R.id}">Répondre aux questions</button></div>`;suivre(1);$('#suite .p').scrollIntoView({block:'center',behavior:doux?'auto':'smooth'});T0=performance.now()};
 addEventListener('click',e=>{const b=e.target.closest('button');if(performance.now()-T0<350){e.preventDefault();return}if(!b||b.disabled)return;const d=b.dataset;
- if(d.p!=null)return parie(+d.p);if(d.o!=null)return Q?.re==null&&repond(+d.o);if(d.a)return ACT[d.a](d,b);
+ if(d.o!=null)return Q?.re==null&&repond(+d.o);if(d.a)return ACT[d.a](d,b);
  if(d.f!=null){R.f=+d.f;return V.rec()}if(d.s){R.s=d.s;try{history.pushState({R:{...R},NAV:++NAV},'')}catch{}res();return scrollTo(0,0)}
  if(d.c!=null){R.c0=+d.c<0?null:+d.c;R.s=null;V.bib();return scrollTo(0,0)}
  if(d.v)return va(d.v,d.id?{id:d.id}:{},['monde','bib','lan','rec'].includes(d.v)&&['monde','bib','lan','rec'].includes(R.v)||['morale','passe','finr','finep'].includes(R.v)||R.v=='apres'&&d.v=='monde')});
